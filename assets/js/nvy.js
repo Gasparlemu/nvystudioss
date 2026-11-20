@@ -267,8 +267,21 @@
     telon.className = 'telon-cartas';
     d.body.append(telon);
     try { sessionStorage.setItem('nvy-telon', '1'); } catch (x) { /* sin telon a la llegada */ }
-    setTimeout(() => { location.href = url.href; }, 250);
+    setTimeout(() => { location.href = url.href; }, 120);
   });
+  // /cartas no se prerenderiza (romperia el telon), pero en Safari, que no tiene speculationrules,
+  // su HTML se pide apenas el dedo o el mouse se acerca al enlace: al hacer clic ya esta en camino.
+  const yaPedidas = new Set();
+  const preCartas = (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || HTMLScriptElement.supports?.('speculationrules')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/^\/cartas(\/|$)/.test(url.pathname) || yaPedidas.has(url.href)) return;
+    yaPedidas.add(url.href);
+    const l = d.createElement('link'); l.rel = 'prefetch'; l.href = url.href; d.head.append(l);
+  };
+  d.addEventListener('pointerover', preCartas, { passive: true });
+  d.addEventListener('touchstart', preCartas, { passive: true });
   // Al volver con "atras", la pagina sale de la cache con el telon puesto: se saca.
   addEventListener('pageshow', (e) => { if (e.persisted) $$('.telon-cartas').forEach((t) => t.remove()); });
 
