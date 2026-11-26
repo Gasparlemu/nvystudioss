@@ -4,30 +4,79 @@
   "outputDirectory": ".",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/trabajos", "destination": "/#portafolio", "permanent": true },
-    { "source": "/trabajos/index.html", "destination": "/#portafolio", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/trabajos",
+      "destination": "/#portafolio",
+      "permanent": true
+    },
+    {
+      "source": "/trabajos/index.html",
+      "destination": "/#portafolio",
+      "permanent": true
+    },
+    {
+      "source": "/_build/:ruta*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/data/:ruta*",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/cartas", "destination": "https://cartas-nvy.vercel.app/cartas" },
-    { "source": "/cartas/:ruta*", "destination": "https://cartas-nvy.vercel.app/cartas/:ruta*" }
+    {
+      "source": "/cartas",
+      "destination": "https://cartas-nvy.vercel.app/cartas"
+    },
+    {
+      "source": "/cartas/:ruta*",
+      "destination": "https://cartas-nvy.vercel.app/cartas/:ruta*"
+    }
   ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/(css|js)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/video/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     },
     {
       "source": "/assets/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
-  ]
+  ],
+  "cleanUrls": true
 }

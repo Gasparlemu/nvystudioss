@@ -60,7 +60,7 @@
 
   "inicio": {
     "pregunta": "¿Tu negocio se ve en internet como se ve en persona?",
-    "bajada": "Webs a medida, cartas digitales y motion graphics · Valdivia, Chile",
+    "bajada": "Diseño web a medida, cartas digitales y motion graphics · Valdivia, Chile",
     "otros": [
       ["/cartas", "Cartas digitales", "Menús a medida para restaurantes, con QR en cada mesa.", ["#0f6b47", "#1fa86f", "#4fd79a", "#d5f7e6"]],
       ["/motion-graphics", "Motion graphics", "Videos animados para explicar y vender.", ["#b8480d", "#f0691a", "#ff8f3f", "#ffe0c7"]]
@@ -343,7 +343,7 @@
       "anio": 2026,
       "estado": "demo",
       "plan": "",
-      "url": "https://cartas-nvy.vercel.app/carta/fiume",
+      "url": "https://www.nvystudios.cl/cartas/carta/fiume",
       "resumen": "Carta digital de ejemplo para una pizzería de masa madre. Carta en texto real, destacados con foto y platos agotados marcados.",
       "descripcion": "Carta digital de ejemplo para una pizzería de masa madre. Diseño de NVY Studios."
     },
@@ -355,7 +355,7 @@
       "anio": 2026,
       "estado": "demo",
       "plan": "",
-      "url": "https://cartas-nvy.vercel.app/carta/smash",
+      "url": "https://www.nvystudios.cl/cartas/carta/smash",
       "resumen": "Carta digital de ejemplo para una hamburguesería. Carta en texto real, destacados con foto y categorías.",
       "descripcion": "Carta digital de ejemplo para una hamburguesería. Diseño de NVY Studios."
     },
@@ -367,7 +367,7 @@
       "anio": 2026,
       "estado": "demo",
       "plan": "",
-      "url": "https://cartas-nvy.vercel.app/carta/cafe-lluvia",
+      "url": "https://www.nvystudios.cl/cartas/carta/cafe-lluvia",
       "resumen": "Carta digital de ejemplo para una cafetería de especialidad. Carta en texto real, selector de idioma y agotados marcados.",
       "descripcion": "Carta digital de ejemplo para una cafetería de especialidad. Diseño de NVY Studios."
     },
@@ -379,7 +379,7 @@
       "anio": 2026,
       "estado": "demo",
       "plan": "",
-      "url": "https://cartas-nvy.vercel.app/carta/alerce",
+      "url": "https://www.nvystudios.cl/cartas/carta/alerce",
       "resumen": "Carta digital de ejemplo para un bar de cócteles de autor. Carta en texto real, destacados con foto y agotados marcados.",
       "descripcion": "Carta digital de ejemplo para un bar de cócteles de autor. Diseño de NVY Studios."
     },

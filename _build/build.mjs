@@ -215,7 +215,7 @@ const JS_V = version('assets/js/nvy.js');
 
 function cabecera() {
   return `<header class="cab" data-cab>
-  <a class="cab__logo" href="/" aria-label="Nvy Studios, inicio"><img src="/assets/brand/logo-nvy.png" width="540" height="195" alt=""></a>
+  <a class="cab__logo" href="/" aria-label="Nvy Studios, inicio"><img src="/assets/brand/logo-nvy.png" width="540" height="195" alt="NVY Studios"></a>
   <button class="cab__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-boton><span data-menu-txt>menú</span></button>
 </header>`;
 }
@@ -235,7 +235,7 @@ ${links.map(([href, txt], i) => `      <li class="menu__item" style="--i:${i}"><
   </nav>
   <div class="menu__pie">
 ${redes.length ? `    <div class="menu__col"><span class="menu__lbl">redes</span>${redes.map(([n, u]) => `<a href="${esc(u)}" ${externo}>${n} ${icono('diagonal')}</a>`).join('')}</div>\n` : ''}    <div class="menu__col"><span class="menu__lbl">escribir</span><a href="mailto:${sitio.correo}">${sitio.correo}</a><a href="${wa(waTexto)}" ${externo}>whatsapp ${icono('diagonal')}</a></div>
-    <div class="menu__col"><span class="menu__lbl">estudio</span><span>${esc(sitio.ciudad)}</span><a href="/terminos.html">términos y condiciones</a></div>
+    <div class="menu__col"><span class="menu__lbl">estudio</span><span>${esc(sitio.ciudad)}</span><a href="/terminos">términos y condiciones</a></div>
   </div>
   </div>
 </div>`;
@@ -244,7 +244,7 @@ ${redes.length ? `    <div class="menu__col"><span class="menu__lbl">redes</span
 function pie() {
   return `<footer class="pie">
   <p class="pie__copy">© ${ANIO} Nvy Studios</p>
-  <nav class="pie__legal" aria-label="Legal"><a href="/privacidad.html">privacidad</a><a href="/terminos.html">términos</a></nav>
+  <nav class="pie__legal" aria-label="Legal"><a href="/privacidad">privacidad</a><a href="/terminos">términos</a></nav>
   <a class="pie__arriba" href="#top" data-arriba>volver arriba ${icono('arriba')}</a>
 </footer>`;
 }
@@ -856,7 +856,7 @@ ${contenido}
   return layout({
     titulo: l.titulo,
     descripcion: l.descripcion,
-    ruta: `/${l.archivo}.html`,
+    ruta: `/${l.archivo}`,
     og: { tipo: 'article', descripcion: l.ogDescripcion },
     aviso,
     cuerpo,
@@ -881,7 +881,7 @@ function sitemap() {
     [`${BASE}/cartas`, HOY, '0.9'],
     [`${BASE}/motion-graphics`, HOY, '0.9'],
     ...proyectos.map((p) => [`${BASE}/trabajos/${p.slug}`, HOY, '0.8']),
-    ...LEGALES.map((l) => [`${BASE}/${l.archivo}.html`, l.lastmod, '0.3']),
+    ...LEGALES.map((l) => [`${BASE}/${l.archivo}`, l.lastmod, '0.3']),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -894,6 +894,41 @@ ${urls.map(([loc, lastmod, prioridad]) => `  <url>
 `;
 }
 
+// ---------- llms.txt (resumen para asistentes de IA: ChatGPT, Perplexity, Claude) ----------
+function llms() {
+  const lanzados = proyectos.filter((p) => p.estado === 'lanzado');
+  const enCurso = proyectos.filter((p) => p.estado === 'en-desarrollo');
+  const linea = (p) => `- [${p.nombre}](${BASE}/trabajos/${p.slug}): ${p.descripcion}`;
+  return `# NVY Studios
+
+> ${sitio.descripcion}
+
+Estudio de diseño web independiente en ${sitio.ciudad}, a cargo de Gaspar Quijada. Cada sitio se diseña y programa a mano, sin plantillas ni WordPress, pensado primero para celular. Trabaja con negocios de todo Chile por WhatsApp y videollamada.
+
+- Contacto: ${sitio.correo} · WhatsApp +${sitio.whatsapp}
+- Rubros: ${sitio.rubros.join(', ')}
+
+## Servicios
+
+- [Webs a medida y rediseño de webs](${BASE}/): sitios diseñados desde cero; entrega en 5 a 14 días hábiles; pago 50 % al inicio y 50 % al publicar.
+- [Cartas digitales con QR](${BASE}/cartas): cartas en texto real que Google y la IA pueden leer, en varios idiomas en el mismo QR, con precios y platos agotados editables desde el celular.
+- [Motion graphics](${BASE}/motion-graphics): ${motion.descripcion}
+
+## Trabajos publicados
+
+${lanzados.map(linea).join('\n')}
+
+## En desarrollo
+
+${enCurso.map(linea).join('\n')}
+
+## Optional
+
+- [Términos y condiciones](${BASE}/terminos)
+- [Política de privacidad](${BASE}/privacidad)
+`;
+}
+
 // ---------- escritura ----------
 escribir('index.html', paginaInicio());
 escribir('motion-graphics/index.html', paginaMotion());
@@ -901,6 +936,7 @@ proyectos.forEach((p, i) => escribir(`trabajos/${p.slug}/index.html`, paginaProy
 for (const l of LEGALES) escribir(`${l.archivo}.html`, paginaLegal(l));
 escribir('404.html', pagina404());
 escribir('sitemap.xml', sitemap());
+escribir('llms.txt', llms());
 
 // Borra paginas de proyectos que ya no se publican (solo las que genero este script).
 const dirTrabajos = join(RAIZ, 'trabajos');
