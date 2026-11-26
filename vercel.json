@@ -28,6 +28,11 @@
       "source": "/data/:ruta*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/carta/:id",
+      "destination": "/cartas/carta/:id",
+      "permanent": true
     }
   ],
   "rewrites": [

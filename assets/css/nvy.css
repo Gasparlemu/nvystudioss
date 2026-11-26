@@ -911,6 +911,23 @@ html.menu-abierto .pag-inicio .cab__logo img { filter: none; }
   .fila__link .ico { grid-row: 1; grid-column: 2; }
 }
 
+/* ---------- paginas de servicio (diseno web, carta digital QR) ---------- */
+.pag-servicio .portada { min-height: 56vh; min-height: 56svh; }
+/* Carta digital: el mismo degradado de "Nvy Studios", en el verde de las cartas. */
+.pag-carta-qr .portada__marca { --grad-azul: var(--brillo), linear-gradient(176deg, #0a4a31 12%, #1fa86f 46%, #7fe3b5 74%, #e8fbf1 100%); }
+.serv-texto { padding: clamp(40px, 6vw, 96px) var(--pad) 0; color: var(--gris); line-height: 1.65; font-size: clamp(17px, 1.4vw, 21px); }
+.serv-texto p { max-width: 60ch; margin: 0 0 18px; }
+.serv-cruce { padding: 0 var(--pad) clamp(24px, 3vw, 48px); }
+/* Preguntas sobre fondo negro (en el inicio van sobre blanco). */
+.pag-servicio .faq__item { background: var(--bg-2); box-shadow: 0 0 0 1px var(--linea); }
+.pag-servicio .faq { padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(32px, 4vw, 56px); }
+.pie__legal { flex-wrap: wrap; }
+/* Datos por completar antes de publicar: se ven a proposito. */
+mark.falta { background: #ffe066; color: #3a2a00; padding: 0 .2em; }
+@media (min-width: 1000px) {
+  .serv-texto { padding-left: calc(50% + var(--gap) / 2); }
+}
+
 /* ---------- motion graphics ---------- */
 .pag-motion .portada { min-height: 56vh; min-height: 56svh; }
 /* El mismo degradado de "Nvy Studios", en el naranjo de motion graphics. */

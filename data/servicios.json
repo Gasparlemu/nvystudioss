@@ -1,0 +1,120 @@
+{
+  "_nota": "Páginas de servicio (/diseno-web-valdivia y /carta-digital-qr). Las genera _build/build.mjs.",
+  "paginas": [
+    {
+      "ruta": "/diseno-web-valdivia",
+      "clase": "pag-servicio",
+      "titulo": "Diseño web en Valdivia, a medida y sin plantillas | NVY Studios",
+      "descripcion": "Diseño web a medida en Valdivia para negocios que se ven mejor en persona que en internet. Sin plantillas ni WordPress, pensado primero para celular. Cotiza por WhatsApp.",
+      "migas": "Diseño web en Valdivia",
+      "marca": "Diseño web",
+      "bajada": "a medida · Valdivia, Chile",
+      "colores": null,
+      "servicio": "Diseño web a medida",
+      "intro": [
+        "En Valdivia casi todo se recomienda boca a boca. Pero antes de llamar, reservar o ir a tu local, la gente te busca en Google desde el celular. Si lo que encuentra es una web vieja, una página que se ve mal en el teléfono o solo un Instagram desordenado, duda. Y cuando alguien duda, elige al que se ve más serio, aunque trabaje peor que tú.",
+        "En NVY Studios diseño y programo webs a medida para negocios de Valdivia y la Región de Los Ríos: clínicas, consultas, salones de belleza, tour operadores, restaurantes, estudios profesionales y fundaciones. Cada sitio se hace desde cero, sin plantillas ni WordPress, para que tu negocio se vea en internet igual de bien que en persona."
+      ],
+      "problemas": [
+        ["Tu web es vieja o lenta", "Si tarda en cargar o se ve antigua, la gente cierra y busca otra opción. Y si cada cambio depende de alguien que ya no responde, la información queda desactualizada."],
+        ["Se ve mal en el celular", "La mayoría te va a ver desde el teléfono. Si hay que hacer zoom para leer un horario o un servicio, se van."],
+        ["Solo tienes Instagram", "Tu trabajo se pierde entre publicaciones y no se explica solo. Cuesta mandarle a alguien un link con todo lo que ofreces, ordenado."],
+        ["Respondes lo mismo por WhatsApp todo el día", "Si tus servicios no están claros en internet, cada consulta te quita tiempo. Y quien espera mucho una respuesta, reserva en otro lado."],
+        ["No apareces cuando te buscan", "Si alguien busca tu rubro en Valdivia y no encuentra una web tuya, Google le muestra a la competencia. Lo mismo pasa cuando le pregunta a ChatGPT."]
+      ],
+      "solucion": [
+        ["A medida, sin plantillas", "Diseño cada web desde cero, con la identidad de tu marca, tus fotos y tus textos. No es un tema de WordPress con tu logo encima."],
+        ["Primero para celular", "Toda web se diseña primero para el teléfono y después para el computador: rápida, clara y fácil de usar con una mano."],
+        ["Ordenada para que te contacten", "Tus servicios quedan explicados para que la gente llegue sabiendo qué quiere, con un botón directo a WhatsApp para cotizar o reservar."],
+        ["Lista para Google", "Cada página sale con su título, descripción, datos estructurados y sitemap, pensada para búsquedas locales como tu rubro más Valdivia."],
+        ["Tuya de verdad", "El dominio queda siempre a tu nombre. Si después quieres cambiar algo, me escribes por WhatsApp."]
+      ],
+      "proceso": true,
+      "detalle": [
+        "Una web toma entre 5 y 14 días hábiles, según el tamaño. Se paga 50 % al partir y 50 % cuando la web queda publicada, por transferencia.",
+        "Para empezar necesito tu logo si tienes, la información de tus servicios, fotos y tus datos de contacto. Si tu web actual está vieja o es difícil de cambiar, la rehago desde cero con tu información.",
+        "Cotización a medida, escríbeme por WhatsApp y te respondo hoy. Si contratas la mantención mensual, los cambios van incluidos."
+      ],
+      "casosTitulo": "Trabajos",
+      "casosNota": "",
+      "casos": [
+        ["/trabajos/i-max", "I-MAX Valdivia", "Imagenología dental. Venía de un WordPress antiguo: se rehizo desde cero, con los exámenes ordenados por categoría y SEO local."],
+        ["/trabajos/zona-estetica", "Zona Estética", "Salón de belleza en el centro de Valdivia. Servicios por especialidad, el equipo y reservas directas por WhatsApp."],
+        ["/trabajos/gestion-sur", "Gestión Sur", "Prevención de riesgos en la Región de Los Ríos. Una web seria que da credibilidad antes del primer contacto."],
+        ["/trabajos/metales-nobles", "Metales Nobles", "Joyero contemporáneo de Valdivia. Una vitrina propia donde cada pieza se explica sola."],
+        ["/trabajos/oncosur", "Fundación Oncosur", "Fundación del sur de Chile. Confianza institucional sin perder la calidez."]
+      ],
+      "testimonios": true,
+      "preguntas": [
+        ["¿Trabajas solo con negocios de Valdivia?", "No. Estoy en Valdivia, pero trabajo con negocios de todo Chile por WhatsApp y videollamada."],
+        ["¿Cuánto se demora una web?", "Entre 5 y 14 días hábiles, según el tamaño."],
+        ["¿Cuánto cuesta?", "Cotización a medida, escríbeme por WhatsApp y te respondo hoy."],
+        ["¿Puedes rehacer mi web actual?", "Sí. Rehago desde cero webs viejas, lentas o difíciles de cambiar, con las fotos y la información de tu negocio."],
+        ["¿Usas WordPress o plantillas?", "No. Cada web se diseña y se programa a mano, desde cero."],
+        ["¿El dominio queda a mi nombre?", "Sí, siempre queda a nombre del cliente."],
+        ["¿Y si después quiero cambiar algo?", "Me escribes por WhatsApp. Con la mantención mensual los cambios van incluidos."]
+      ],
+      "cruce": ["/carta-digital-qr", "¿Tienes un restaurante, café o bar? Mira la carta digital con QR."],
+      "waTexto": "Hola Gaspar, vi la página de diseño web en Valdivia y quiero cotizar una web."
+    },
+    {
+      "ruta": "/carta-digital-qr",
+      "clase": "pag-servicio pag-carta-qr",
+      "titulo": "Carta digital con QR para restaurantes en Valdivia | NVY Studios",
+      "descripcion": "Carta digital con QR para restaurantes, cafeterías y bares de Valdivia: en texto real que Google y la IA pueden leer, en varios idiomas y editable desde tu celular.",
+      "migas": "Carta digital con QR",
+      "marca": "Carta digital",
+      "bajada": "con QR · Valdivia, Chile",
+      "colores": ["#0f6b47", "#1fa86f", "#4fd79a", "#d5f7e6"],
+      "servicio": "Carta digital con QR para restaurantes",
+      "intro": [
+        "Valdivia vive del turismo y de la gente que sale a comer. El que se sienta en tu mesa escanea el QR y, en la mayoría de los locales, se encuentra con un PDF que hay que agrandar con los dedos, una foto borrosa de la carta impresa o un diseño de Canva que no se lee en el celular. Ahí se pierde lo que hace especial a tu cocina.",
+        "Además, una carta en imagen no existe para Google ni para la inteligencia artificial. Cuando alguien le pregunta a ChatGPT dónde comer en Valdivia, la IA recomienda lugares con información que puede leer. Si tu carta es una foto, no tiene nada que leer.",
+        "En NVY Studios hacemos cartas digitales a medida para restaurantes, cafeterías y bares: con la identidad de tu local, escritas en texto real y pensadas para leerse cómodo en el celular de cada mesa."
+      ],
+      "problemas": [
+        ["Tu carta está en PDF o en Canva", "En el celular se ve chica, carga lento y cambiar un precio significa rehacerla entera y volver a subirla."],
+        ["Los turistas no la entienden", "Un turista que no entiende la carta pide lo seguro o se va a otro local."],
+        ["Platos agotados y precios viejos", "Pedir algo que no hay, o ver otro precio al pagar, deja una mala impresión justo al final de la visita."],
+        ["Google y la IA no te encuentran", "Una carta en foto le dice muy poco a Google y nada a ChatGPT. Tus platos no aparecen cuando alguien los busca."]
+      ],
+      "solucion": [
+        ["Texto real, no imagen", "Cada plato, descripción y precio está escrito como texto. Google lo puede indexar y la IA lo puede leer y recomendar."],
+        ["Varios idiomas en el mismo QR", "Tu carta en español, y además en inglés, portugués o alemán. El cliente elige el idioma arriba, sin cambiar de QR."],
+        ["La editas desde tu celular", "Cambias precios y marcas platos agotados en segundos. Lo demás lo hacemos nosotros."],
+        ["Diseñada para tu local", "Nada de plantilla genérica: la carta toma los colores, la letra y el estilo de tu restaurante."],
+        ["Sin descargar nada", "El QR abre la carta en el navegador del celular. Nadie tiene que instalar una app."]
+      ],
+      "pasosTitulo": "Cómo funciona",
+      "pasos": [
+        ["Me mandas tu carta", "La actual, en PDF, foto o Word, junto con tu logo y fotos si tienes."],
+        ["La diseñamos", "La armamos con la identidad de tu local y te la mostramos en tu celular."],
+        ["Revisas y la publicamos", "Ajustamos lo que pidas y queda publicada con su QR."],
+        ["Tú la mantienes al día", "Precios y platos agotados los cambias tú. Cualquier otro cambio, por WhatsApp."]
+      ],
+      "detalle": [
+        "Cotización a medida, escríbeme por WhatsApp y te respondo hoy."
+      ],
+      "casosTitulo": "Demos",
+      "casosNota": "Todavía no tenemos una carta de un cliente real publicada. Estas demos muestran cómo funciona una carta en texto real.",
+      "casos": [
+        ["/cartas/carta/fiume", "Trattoria Fiume", "Demo de pizzería. Carta en texto real, no en imagen."],
+        ["/cartas/carta/smash", "Smash", "Demo de hamburguesería, con platos agotados marcados."],
+        ["/cartas/carta/cafe-lluvia", "Café Lluvia", "Demo de cafetería, con el selector de idioma arriba."],
+        ["/cartas/carta/alerce", "Alerce", "Demo de bar de cócteles."],
+        ["/cartas", "Ver todas las cartas", "Todas las demos de cartas digitales de NVY Studios."]
+      ],
+      "testimonios": false,
+      "preguntas": [
+        ["¿La carta la puedo editar yo?", "Sí, los precios y los platos agotados. El resto lo hacemos nosotros."],
+        ["¿Mis clientes tienen que descargar algo?", "No. El QR abre la carta en el navegador del celular."],
+        ["¿En qué idiomas puede estar?", "En español, y se puede sumar inglés, portugués y alemán en el mismo QR."],
+        ["¿Sirve para cafeterías y bares?", "Sí, para restaurantes, cafeterías, bares y cualquier local con carta."],
+        ["¿Cuánto cuesta?", "Cotización a medida, escríbeme por WhatsApp y te respondo hoy."],
+        ["¿Trabajan fuera de Valdivia?", "Sí, en todo Chile, por WhatsApp y videollamada."]
+      ],
+      "cruce": ["/diseno-web-valdivia", "¿También necesitas una web para tu local? Mira el diseño web a medida."],
+      "waTexto": "Hola Gaspar, vi la página de carta digital con QR y quiero cotizar una carta para mi local."
+    }
+  ]
+}

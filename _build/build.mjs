@@ -20,6 +20,8 @@ const escribir = (ruta, contenido) => {
 
 const { sitio, inicio, motion, proyectos: todos, testimonios } = JSON.parse(leer('data/proyectos.json'));
 const BASE = sitio.url.replace(/\/$/, '');
+// Paginas de servicio (diseno web, carta digital QR): contenido en data/servicios.json.
+const SERVICIOS = JSON.parse(leer('data/servicios.json')).paginas;
 const HOY = new Date().toISOString().slice(0, 10);
 const ANIO = new Date().getFullYear();
 const MARCA = '<!-- GENERADO por _build/build.mjs desde data/proyectos.json. No editar a mano: se pisa en el proximo build. -->';
@@ -244,6 +246,7 @@ ${redes.length ? `    <div class="menu__col"><span class="menu__lbl">redes</span
 function pie() {
   return `<footer class="pie">
   <p class="pie__copy">© ${ANIO} Nvy Studios</p>
+  <nav class="pie__legal" aria-label="Servicios"><a href="/diseno-web-valdivia">diseño web en Valdivia</a><a href="/carta-digital-qr">carta digital con QR</a></nav>
   <nav class="pie__legal" aria-label="Legal"><a href="/privacidad">privacidad</a><a href="/terminos">términos</a></nav>
   <a class="pie__arriba" href="#top" data-arriba>volver arriba ${icono('arriba')}</a>
 </footer>`;
@@ -293,7 +296,7 @@ ${verificacion ? `<!-- Verificacion de propiedad en Google Search Console.
 <script>(function(h){h.className='js'+('onpagereveal' in window?'':' sin-vt');try{var mm=function(q){return matchMedia(q).matches};if(mm('(max-width:720px), (hover:none)'))h.className+=' estatico'}catch(e){}addEventListener('pagereveal',function(e){window.__nvyVT=e.viewTransition||null});setTimeout(function(){if(!window.NVY)h.className='no-js'},4000)})(document.documentElement)</script>
 <script defer src="/assets/vendor/lenis.min.js"></script>
 <script defer src="/assets/js/nvy.js?v=${JS_V}"></script>
-<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.html"}},{"not":{"href_matches":"/cartas*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/cartas*"},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href^='/']:not([href^='//']):not([href$='.html']):not([href^='/cartas'])"},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"a[href^='/cartas'], a[href^='https://www.nvystudios.cl/cartas']"},"eagerness":"moderate"}]}</script>
 ${ld ? `<script type="application/ld+json">${jsonLd(ld)}</script>\n` : ''}</head>
 <body id="top"${claseBody ? ` class="${claseBody}"` : ''}>
 <a class="saltar" href="#contenido">saltar al contenido</a>
@@ -715,6 +718,95 @@ ${seccionContacto(motion.whatsappTexto)}
   });
 }
 
+// ---------- paginas de servicio (/diseno-web-valdivia, /carta-digital-qr) ----------
+// Mismo lenguaje que /motion-graphics: titulo gigante, filas y contacto.
+// "[FALTA DATO ...]" se pinta en amarillo para revisarlo antes de publicar.
+const conFaltas = (t) => esc(t).replace(/\[FALTA DATO[^\]]*\]/g, (m) => `<mark class="falta">${m}</mark>`);
+const faltas = [];
+const seccionFilas = (id, titulo, filas, nota = '') => `  <section class="filas" aria-labelledby="${id}">
+    <h2 class="titulo-seccion" id="${id}" aria-label="${esc(titulo)}" data-reveal="letras">${letras(titulo)}</h2>
+${nota ? `    <p class="filas__lbl">${conFaltas(nota)}</p>\n` : ''}    <ul class="filas__lista">
+${filas.map(([n, t]) => `      <li class="fila"><span class="fila__nombre">${esc(n)}</span><span class="fila__txt">${conFaltas(t)}</span></li>`).join('\n')}
+    </ul>
+  </section>`;
+const seccionTexto = (parrafos) => `  <section class="serv-texto">
+${parrafos.map((t) => `    <p>${conFaltas(t)}</p>`).join('\n')}
+  </section>`;
+
+function paginaServicio(sv) {
+  const url = BASE + sv.ruta;
+  const id = sv.ruta.slice(1);
+  const todo = JSON.stringify(sv);
+  const n = (todo.match(/\[FALTA DATO/g) || []).length;
+  if (n) faltas.push(`${sv.ruta} (${n})`);
+  const palabraLarga = sv.marca.split(' ').sort((a, b) => anchoEm(b) - anchoEm(a))[0];
+  const casos = sv.casos.map(([href, nombre, txt]) => `      <li class="fila"><a class="fila__link" href="${href}"><span class="fila__nombre">${esc(nombre)}</span><span class="fila__txt">${conFaltas(txt)}</span>${icono('derecha')}</a></li>`).join('\n');
+  const preguntas = sv.preguntas.map(([q, r]) => `      <details class="faq__item">
+        <summary><span>${esc(q)}</span><span class="faq__mas" aria-hidden="true">${icono('mas')}</span></summary>
+        <div class="faq__r"><p>${conFaltas(r)}</p></div>
+      </details>`).join('\n');
+  const cuerpo = `<main id="contenido">
+  <section class="portada" aria-labelledby="portada-titulo">
+    <h1 class="portada__h1" id="portada-titulo" aria-label="${esc(sv.marca)} ${esc(sv.bajada.replace(' · ', ' en '))}">
+      <span class="portada__marca" style="--em:${anchoEm(sv.marca).toFixed(4)};--em-max:${anchoEm(palabraLarga).toFixed(4)}">${letras(sv.marca, { degradado: true })}</span>
+      <span class="portada__bajada">${sv.bajada.split(' · ').map((t) => `<span>${esc(t)}</span>`).join('')}</span>
+    </h1>
+  </section>
+
+${seccionTexto(sv.intro)}
+
+${seccionFilas(`${id}-problema`, 'El problema', sv.problemas)}
+
+${seccionFilas(`${id}-solucion`, 'Cómo lo resolvemos', sv.solucion)}
+
+${sv.proceso ? seccionProceso() : seccionFilas(`${id}-pasos`, sv.pasosTitulo, sv.pasos)}
+
+${seccionTexto(sv.detalle)}
+
+  <section class="filas" aria-labelledby="${id}-casos">
+    <h2 class="titulo-seccion" id="${id}-casos" aria-label="${esc(sv.casosTitulo)}" data-reveal="letras">${letras(sv.casosTitulo)}</h2>
+${sv.casosNota ? `    <p class="filas__lbl">${conFaltas(sv.casosNota)}</p>\n` : ''}    <ul class="filas__lista">
+${casos}
+    </ul>
+  </section>
+${sv.testimonios ? `\n${seccionTestimonios()}\n` : ''}
+  <section class="faq" id="preguntas" aria-labelledby="faq-titulo">
+    <h2 class="titulo-seccion" id="faq-titulo" aria-label="Preguntas frecuentes" data-reveal="letras">${letras('Preguntas')}</h2>
+    <div class="faq__lista">
+${preguntas}
+    </div>
+    <div class="faq__visor" aria-live="polite"><p class="faq__visor-q"></p><p class="faq__visor-r"></p><a class="boton" href="${wa(sv.waTexto)}" ${externo}>preguntar otra cosa ${icono('diagonal')}</a></div>
+  </section>
+
+  <p class="serv-cruce"><a class="enlace" href="${sv.cruce[0]}">${esc(sv.cruce[1])} ${icono('derecha')}</a></p>
+
+${seccionContacto(sv.waTexto)}
+</main>`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Service', '@id': `${url}#servicio`, name: sv.servicio, serviceType: sv.servicio, url, description: sv.descripcion, provider: { '@id': `${BASE}/#business` },
+        areaServed: [{ '@type': 'City', name: 'Valdivia' }, { '@type': 'AdministrativeArea', name: 'Región de Los Ríos' }, { '@type': 'Country', name: 'Chile' }], inLanguage: 'es-CL' },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${BASE}/` },
+        { '@type': 'ListItem', position: 2, name: sv.migas, item: url },
+      ] },
+    ],
+  };
+  return layout({
+    titulo: sv.titulo,
+    descripcion: sv.descripcion,
+    ruta: sv.ruta,
+    og: { alt: `${sv.servicio}, NVY Studios, Valdivia, Chile` },
+    ld,
+    cuerpo,
+    claseBody: sv.clase,
+    cortina: sv.colores ? tramoTelon(sv.colores) : '',
+    contacto: '#contacto',
+    waTexto: sv.waTexto,
+  });
+}
+
 // ---------- pagina de proyecto ----------
 function paginaProyecto(p, i) {
   const v = vistas(p.slug);
@@ -880,6 +972,7 @@ function sitemap() {
     [`${BASE}/`, HOY, '1.0'],
     [`${BASE}/cartas`, HOY, '0.9'],
     [`${BASE}/motion-graphics`, HOY, '0.9'],
+    ...SERVICIOS.map((sv) => [BASE + sv.ruta, HOY, '0.9']),
     ...proyectos.map((p) => [`${BASE}/trabajos/${p.slug}`, HOY, '0.8']),
     ...LEGALES.map((l) => [`${BASE}/${l.archivo}`, l.lastmod, '0.3']),
   ];
@@ -910,8 +1003,8 @@ Estudio de diseño web independiente en ${sitio.ciudad}, a cargo de Gaspar Quija
 
 ## Servicios
 
-- [Webs a medida y rediseño de webs](${BASE}/): sitios diseñados desde cero; entrega en 5 a 14 días hábiles; pago 50 % al inicio y 50 % al publicar.
-- [Cartas digitales con QR](${BASE}/cartas): cartas en texto real que Google y la IA pueden leer, en varios idiomas en el mismo QR, con precios y platos agotados editables desde el celular.
+- [Diseño web a medida en Valdivia](${BASE}/diseno-web-valdivia): sitios diseñados desde cero; entrega en 5 a 14 días hábiles; pago 50 % al inicio y 50 % al publicar.
+- [Carta digital con QR](${BASE}/carta-digital-qr) (demos en ${BASE}/cartas): cartas en texto real que Google y la IA pueden leer, en varios idiomas en el mismo QR, con precios y platos agotados editables desde el celular.
 - [Motion graphics](${BASE}/motion-graphics): ${motion.descripcion}
 
 ## Trabajos publicados
@@ -932,6 +1025,7 @@ ${enCurso.map(linea).join('\n')}
 // ---------- escritura ----------
 escribir('index.html', paginaInicio());
 escribir('motion-graphics/index.html', paginaMotion());
+for (const sv of SERVICIOS) escribir(`${sv.ruta.slice(1)}/index.html`, paginaServicio(sv));
 proyectos.forEach((p, i) => escribir(`trabajos/${p.slug}/index.html`, paginaProyecto(p, i)));
 for (const l of LEGALES) escribir(`${l.archivo}.html`, paginaLegal(l));
 escribir('404.html', pagina404());
@@ -950,4 +1044,5 @@ for (const d of readdirSync(dirTrabajos)) {
 
 const sinCapturas = proyectos.filter((p) => !vistas(p.slug).e.length).map((p) => p.slug);
 console.log(`Listo: inicio, motion graphics, ${proyectos.length} proyectos, ${LEGALES.length} legales, 404 y sitemap.`);
+if (faltas.length) console.log(`  OJO, falta completar [FALTA DATO] en: ${faltas.join(', ')}`);
 if (sinCapturas.length) console.log(`  Sin capturas todavia: ${sinCapturas.join(', ')} (corre _build/capturas.mjs)`);
